@@ -1,0 +1,19 @@
+{
+  "name": "@lans/forge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Forge-side code shared by mylans and lans-eval: the Forge LLM adapter for the engine, and the model config.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@forge/llm": "^1.0.10",
+    "@lans/engine": "*"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./models": "./src/models.ts"
+  }
+}

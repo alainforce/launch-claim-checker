@@ -1,0 +1,16 @@
+{
+  "note": "Fictional company for the demo, video and judges' 'Load demo data' button. All names are invented.",
+  "company": "Brambleway Software",
+  "product": "Wardloom",
+  "productDescription": "Shift scheduling for small clinics and care homes: rosters, shift swaps, clock-in and labor reports.",
+  "jiraProjectKey": "WL",
+  "confluenceSpaceKey": "SHIFT",
+  "releaseUnderReview": "3.0",
+  "nextRelease": "3.1",
+  "files": {
+    "jira-release.json": "Jira project, versions and the issues of release 3.0, including issues whose fixVersion was changed away from 3.0 (descoped).",
+    "confluence-pages.json": "Decision pages linked from Jira issues (evidence).",
+    "launch-draft.json": "The marketing launch blog draft to check (input).",
+    "expected.json": "Hand-labelled ground truth for every claim in the draft (for the local eval script)."
+  }
+}

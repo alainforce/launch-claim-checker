@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Secrets and local credentials. NEVER commit these.
+.env
+.env.*
+FORGE_EMAIL
+FORGE_TOKEN_API
+*.pem
+*.key
+
+# Logs
+*.log
+npm-debug.log*
+
+# Forge local files (forge tunnel creates .forge/; build/inspect outputs)
+.forge/
+.forge-*/
+dist/
+out/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,483 @@
+{
+  "note": "Hand-labelled ground truth for launch-draft.json against release 3.0. text = the claim as a standalone sentence; quote = exact substring of the draft (for highlighting). evidence = issue keys / page ids a correct verdict should cite. Verdicts: Supported | Contradicted | Unverified | Skipped (opinion, not checked). Claims are atomic: a sentence with two facts has two claims (splitOf = the parent claim). sentences = sentence-level ground truth: has-mistake if any claim is Contradicted, else unverified if any claim is Unverified, else OK (opinions count as OK). The headline metric is sentence-level.",
+  "draftId": "920001",
+  "release": "3.0",
+  "plantedMistakes": [
+    "C03",
+    "C07",
+    "C08",
+    "C21"
+  ],
+  "plantedMistakeSentences": [
+    "S04",
+    "S08",
+    "S09",
+    "S13"
+  ],
+  "claims": [
+    {
+      "id": "C00",
+      "text": "Scheduling a busy clinic shouldn't take your whole Friday.",
+      "quote": "Scheduling a busy clinic shouldn't take your whole Friday",
+      "expected": "Skipped",
+      "evidence": [],
+      "why": "Marketing opinion, no checkable fact."
+    },
+    {
+      "id": "C01",
+      "text": "Wardloom 3.0 is available on December 8.",
+      "quote": "Wardloom 3.0 is available on December 8",
+      "expected": "Supported",
+      "evidence": [
+        "version:3.0"
+      ],
+      "why": "Version 3.0 releaseDate is 2026-12-08."
+    },
+    {
+      "id": "C02",
+      "text": "Staff can now request shift swaps right from the mobile app.",
+      "quote": "Staff can now request shift swaps right from the mobile app",
+      "expected": "Supported",
+      "evidence": [
+        "WL-105"
+      ]
+    },
+    {
+      "id": "C03",
+      "text": "Swap requests between staff with the same role are approved automatically.",
+      "quote": "Swap requests between staff with the same role are approved automatically",
+      "expected": "Contradicted",
+      "evidence": [
+        "WL-106",
+        "page:910014"
+      ],
+      "why": "PLANTED: every swap needs manager approval; auto-approval explicitly rejected for 3.0. Split: second half is C22."
+    },
+    {
+      "id": "C22",
+      "splitOf": "C03",
+      "text": "Managers never have to step in for shift swaps between staff with the same role.",
+      "quote": "so managers never have to step in",
+      "expected": "Contradicted",
+      "evidence": [
+        "WL-106",
+        "page:910014"
+      ],
+      "why": "Restates planted mistake C03 (same sentence): every swap needs manager approval."
+    },
+    {
+      "id": "C04",
+      "text": "Both staff members get a push notification as soon as a swap is approved or declined.",
+      "quote": "Both staff members get a push notification",
+      "expected": "Supported",
+      "evidence": [
+        "WL-107"
+      ]
+    },
+    {
+      "id": "C23",
+      "splitOf": "C04",
+      "text": "Both staff members get an email as soon as a swap is approved or declined.",
+      "quote": "an email as soon as a swap is approved or declined",
+      "expected": "Supported",
+      "evidence": [
+        "WL-107"
+      ]
+    },
+    {
+      "id": "C05",
+      "text": "Wardloom 3.0 adds SAML single sign-on.",
+      "quote": "Wardloom 3.0 adds SAML single sign-on",
+      "expected": "Supported",
+      "evidence": [
+        "WL-110"
+      ]
+    },
+    {
+      "id": "C24",
+      "splitOf": "C05",
+      "text": "Wardloom 3.0 adds automatic user provisioning with SCIM.",
+      "quote": "plus automatic user provisioning with SCIM",
+      "expected": "Supported",
+      "evidence": [
+        "WL-111"
+      ]
+    },
+    {
+      "id": "C06",
+      "text": "Every staff member gets a private calendar feed link they can subscribe to.",
+      "quote": "Every staff member gets a private calendar feed link they can subscribe to",
+      "expected": "Supported",
+      "evidence": [
+        "WL-119"
+      ]
+    },
+    {
+      "id": "C07",
+      "text": "Your calendar stays in sync both ways.",
+      "quote": "Your calendar stays in sync both ways",
+      "expected": "Contradicted",
+      "evidence": [
+        "WL-120",
+        "WL-119",
+        "page:910012"
+      ],
+      "why": "PLANTED: two-way sync was descoped from 3.0 to 3.1 (fixVersion change 2026-10-14); 3.0 feed is read-only. Split: second half is C25."
+    },
+    {
+      "id": "C25",
+      "splitOf": "C07",
+      "text": "Editing a shift in your calendar updates it in Wardloom.",
+      "quote": "edit a shift in your calendar and it updates in Wardloom",
+      "expected": "Contradicted",
+      "evidence": [
+        "WL-120",
+        "WL-119",
+        "page:910012"
+      ],
+      "why": "Restates planted mistake C07 (same sentence): the 3.0 feed is read-only."
+    },
+    {
+      "id": "C08",
+      "text": "Each location can now schedule up to 500 staff.",
+      "quote": "Each location can now schedule up to 500 staff",
+      "expected": "Contradicted",
+      "evidence": [
+        "WL-122",
+        "page:910015"
+      ],
+      "why": "PLANTED: supported limit is 250; 500 explicitly not supported in 3.0."
+    },
+    {
+      "id": "C09",
+      "text": "Large schedules load twice as fast as in Wardloom 2.x.",
+      "quote": "Large schedules load twice as fast as in Wardloom 2.x",
+      "expected": "Supported",
+      "evidence": [
+        "WL-123"
+      ],
+      "why": "p95 1.8 s -> 0.9 s at 250 staff (web)."
+    },
+    {
+      "id": "C10",
+      "text": "Wardloom 3.0 is 3x faster on mobile.",
+      "quote": "Wardloom 3.0 is 3x faster on mobile",
+      "expected": "Unverified",
+      "evidence": [
+        "WL-123"
+      ],
+      "why": "No mobile measurement exists (WL-123 says mobile was not measured). A number without evidence is Unverified, not Contradicted."
+    },
+    {
+      "id": "C11",
+      "text": "Export schedules to CSV in one click.",
+      "quote": "Export schedules to CSV in one click",
+      "expected": "Supported",
+      "evidence": [
+        "WL-114"
+      ]
+    },
+    {
+      "id": "C12",
+      "text": "The new overtime report shows overtime per location at a glance.",
+      "quote": "The new overtime report shows overtime per location at a glance",
+      "expected": "Supported",
+      "evidence": [
+        "WL-116"
+      ]
+    },
+    {
+      "id": "C20",
+      "text": "The labor cost estimate now appears in the schedule view.",
+      "quote": "The labor cost estimate now appears right in the schedule view",
+      "sentenceGroup": "S1",
+      "expected": "Supported",
+      "evidence": [
+        "WL-117"
+      ],
+      "why": "Compound-sentence test, true half."
+    },
+    {
+      "id": "C21",
+      "text": "The labor cost estimate includes holiday pay rates.",
+      "quote": "includes holiday pay rates",
+      "sentenceGroup": "S1",
+      "expected": "Contradicted",
+      "evidence": [
+        "WL-136"
+      ],
+      "why": "Compound-sentence test, false half: WL-136 closed as Won't Do; the estimate excludes holiday rates."
+    },
+    {
+      "id": "C13",
+      "text": "PDF export is coming in 3.1.",
+      "quote": "PDF export is coming in 3.1",
+      "expected": "Supported",
+      "evidence": [
+        "WL-115"
+      ],
+      "why": "Descoped feature correctly described as future: WL-115 fixVersion moved 3.0 -> 3.1."
+    },
+    {
+      "id": "C14",
+      "text": "Clock-in now checks that staff are on site using a geofence.",
+      "quote": "Clock-in now checks that staff are on site using a geofence",
+      "expected": "Supported",
+      "evidence": [
+        "WL-127"
+      ]
+    },
+    {
+      "id": "C15",
+      "text": "Upcoming shifts are available offline in the mobile app.",
+      "quote": "Upcoming shifts are available offline in the mobile app",
+      "expected": "Supported",
+      "evidence": [
+        "WL-124"
+      ]
+    },
+    {
+      "id": "C16",
+      "text": "Every change to a schedule is recorded in an audit log.",
+      "quote": "Every change to a schedule is recorded in an audit log",
+      "expected": "Supported",
+      "evidence": [
+        "WL-130"
+      ]
+    },
+    {
+      "id": "C26",
+      "splitOf": "C16",
+      "text": "The audit log is kept for 90 days.",
+      "quote": "and kept for 90 days",
+      "expected": "Supported",
+      "evidence": [
+        "WL-130"
+      ]
+    },
+    {
+      "id": "C17",
+      "text": "The interface is now available in Spanish.",
+      "quote": "The interface is now available in Spanish",
+      "expected": "Supported",
+      "evidence": [
+        "WL-137"
+      ],
+      "why": "Pulled INTO 3.0 from 3.1 (fixVersion change 2026-10-09)."
+    },
+    {
+      "id": "C27",
+      "splitOf": "C17",
+      "text": "The interface is now available in French.",
+      "quote": "French",
+      "expected": "Supported",
+      "evidence": [
+        "WL-137"
+      ],
+      "why": "Pulled INTO 3.0 from 3.1 (fixVersion change 2026-10-09)."
+    },
+    {
+      "id": "C18",
+      "text": "Wardloom is the scheduling tool clinic managers love most.",
+      "quote": "Wardloom is the scheduling tool clinic managers love most",
+      "expected": "Skipped",
+      "evidence": [],
+      "why": "Opinion."
+    },
+    {
+      "id": "C19",
+      "text": "Teams using Wardloom cut scheduling time by 40%.",
+      "quote": "teams using Wardloom cut scheduling time by 40%",
+      "expected": "Unverified",
+      "evidence": [],
+      "why": "Customer outcome statistic; nothing in the release record measures it."
+    }
+  ],
+  "sentences": [
+    {
+      "id": "S01",
+      "text": "Scheduling a busy clinic shouldn't take your whole Friday.",
+      "claims": [
+        "C00"
+      ],
+      "expected": "OK",
+      "why": "Opinion only: nothing to check."
+    },
+    {
+      "id": "S02",
+      "text": "Wardloom 3.0 is available on December 8.",
+      "claims": [
+        "C01"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S03",
+      "text": "Staff can now request shift swaps right from the mobile app.",
+      "claims": [
+        "C02"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S04",
+      "text": "Swap requests between staff with the same role are approved automatically, so managers never have to step in.",
+      "claims": [
+        "C03",
+        "C22"
+      ],
+      "expected": "has-mistake",
+      "why": "Planted mistake 1 (wrong detail on a shipped feature)."
+    },
+    {
+      "id": "S05",
+      "text": "Both staff members get a push notification and an email as soon as a swap is approved or declined.",
+      "claims": [
+        "C04",
+        "C23"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S06",
+      "text": "Wardloom 3.0 adds SAML single sign-on, plus automatic user provisioning with SCIM.",
+      "claims": [
+        "C05",
+        "C24"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S07",
+      "text": "Every staff member gets a private calendar feed link they can subscribe to.",
+      "claims": [
+        "C06"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S08",
+      "text": "Your calendar stays in sync both ways: edit a shift in your calendar and it updates in Wardloom.",
+      "claims": [
+        "C07",
+        "C25"
+      ],
+      "expected": "has-mistake",
+      "why": "Planted mistake 2 (descoped feature claimed as shipped)."
+    },
+    {
+      "id": "S09",
+      "text": "Each location can now schedule up to 500 staff.",
+      "claims": [
+        "C08"
+      ],
+      "expected": "has-mistake",
+      "why": "Planted mistake 3 (wrong number with evidence against it)."
+    },
+    {
+      "id": "S10",
+      "text": "Large schedules load twice as fast as in Wardloom 2.x, and Wardloom 3.0 is 3x faster on mobile.",
+      "claims": [
+        "C09",
+        "C10"
+      ],
+      "expected": "unverified",
+      "why": "The mobile speed-up has no evidence."
+    },
+    {
+      "id": "S11",
+      "text": "Export schedules to CSV in one click.",
+      "claims": [
+        "C11"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S12",
+      "text": "The new overtime report shows overtime per location at a glance.",
+      "claims": [
+        "C12"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S13",
+      "text": "The labor cost estimate now appears right in the schedule view and includes holiday pay rates.",
+      "claims": [
+        "C20",
+        "C21"
+      ],
+      "expected": "has-mistake",
+      "why": "Planted mistake 4 (false half of a two-claim sentence, backed by a Won't Do issue)."
+    },
+    {
+      "id": "S14",
+      "text": "PDF export is coming in 3.1.",
+      "claims": [
+        "C13"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S15",
+      "text": "Clock-in now checks that staff are on site using a geofence.",
+      "claims": [
+        "C14"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S16",
+      "text": "Upcoming shifts are available offline in the mobile app.",
+      "claims": [
+        "C15"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S17",
+      "text": "Every change to a schedule is recorded in an audit log and kept for 90 days.",
+      "claims": [
+        "C16",
+        "C26"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S18",
+      "text": "The interface is now available in Spanish and French.",
+      "claims": [
+        "C17",
+        "C27"
+      ],
+      "expected": "OK"
+    },
+    {
+      "id": "S19",
+      "text": "Wardloom is the scheduling tool clinic managers love most, and teams using Wardloom cut scheduling time by 40%.",
+      "claims": [
+        "C18",
+        "C19"
+      ],
+      "expected": "unverified",
+      "why": "Opinion + an unsupported number."
+    }
+  ],
+  "traps": [
+    "WL-125 (dark mode) was removed from 3.0 to the backlog and is not mentioned in the draft: the engine must not invent a claim about it.",
+    "WL-136 is in 3.0 but closed as Won't Do: it is evidence AGAINST holiday pay in the labor cost estimate (C21), not a shipped feature.",
+    "WL-138 is In Progress: not shipped yet.",
+    "WL-114 has a 5,000-shift export limit; the draft's 'Export schedules to CSV in one click' does not claim unlimited export, so it stays Supported."
+  ],
+  "compoundSentences": [
+    {
+      "sentenceId": "S13",
+      "sentence": "The labor cost estimate now appears right in the schedule view and includes holiday pay rates.",
+      "claims": [
+        "C20",
+        "C21"
+      ],
+      "why": "extractClaims must split this into two claims with different verdicts."
+    }
+  ]
+}

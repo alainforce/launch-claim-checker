@@ -1,0 +1,12 @@
+{
+  "name": "@lans/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Launch claim checker engine: pure functions, no Forge dependency. Consumed as TypeScript source by the Forge apps (their bundler compiles it).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  }
+}

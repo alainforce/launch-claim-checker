@@ -1,0 +1,25 @@
+{
+  "pages": [
+    {
+      "id": "910012",
+      "title": "DEC-012: Move two-way calendar sync to Wardloom 3.1",
+      "spaceKey": "SHIFT",
+      "linkedIssueKeys": ["WL-120", "WL-119"],
+      "body": "Status: Decided (2026-10-14). Owner: Priya Raman (Product).\n\nContext: Two-way calendar sync (WL-120) needs write access to each staff member's calendar. Conflict handling is not ready: in testing, editing a shift in an external calendar created duplicate shifts in about 1 in 20 cases.\n\nDecision: Wardloom 3.0 ships the one-way calendar feed only (a private ICS subscription link per staff member, WL-119). Changes made in an external calendar are NOT written back to Wardloom. Two-way sync moves to release 3.1.\n\nConsequences: Launch materials for 3.0 should describe calendar support as a read-only calendar feed."
+    },
+    {
+      "id": "910014",
+      "title": "DEC-014: Shift swaps require manager approval in 3.0",
+      "spaceKey": "SHIFT",
+      "linkedIssueKeys": ["WL-106"],
+      "body": "Status: Decided (2026-09-30). Owner: Marcus Oyelaran (Engineering).\n\nContext: Clinics must make sure every shift is covered by staff with the right qualifications. We considered auto-approving swaps between staff with the same role.\n\nDecision: Every shift swap request in 3.0 must be approved by a location manager. There is no auto-approval in 3.0, including for staff with the same role. Qualification-aware auto-approval may be revisited later; it is not planned for any release yet.\n\nConsequences: Managers see pending swaps in the approval queue (WL-106)."
+    },
+    {
+      "id": "910015",
+      "title": "DEC-015: Staff limit per location for 3.0",
+      "spaceKey": "SHIFT",
+      "linkedIssueKeys": ["WL-122", "WL-123"],
+      "body": "Status: Decided (2026-10-21). Owner: Marcus Oyelaran (Engineering).\n\nContext: Customers asked for more than 100 staff per location. Load tests (WL-123) at 250 staff were fine; at 500 staff the schedule grid p95 load time went above 6 seconds.\n\nDecision: The supported limit in 3.0 is 250 staff per location (up from 100 in 2.x). 500 staff per location is not supported in 3.0 and will be investigated for a future release.\n\nConsequences: The admin UI blocks adding a 251st active staff member to a location."
+    }
+  ]
+}

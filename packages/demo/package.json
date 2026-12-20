@@ -1,0 +1,15 @@
+{
+  "name": "@lans/demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo data loader, pure part: turns fixtures/demo into a seed plan (key and date mapping, ADF / storage markup). No Forge dependency; the REST layer lives in mylans.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lans/engine": "*"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "note": "Subset of the Jira Cloud REST v3 shape. Descriptions are plain text here; the live adapter converts ADF to text. 'issues' = issues where fixVersion = 3.0 OR fixVersion WAS 3.0 (JQL), with changelog and Confluence remote links.",
+  "project": { "key": "WL", "name": "Wardloom" },
+  "versions": [
+    { "id": "10030", "name": "3.0", "description": "Shift swaps, single sign-on, reporting, larger locations.", "releaseDate": "2026-12-08", "released": false },
+    { "id": "10031", "name": "3.1", "description": "Calendar and export follow-ups.", "releaseDate": "2027-02-16", "released": false }
+  ],
+  "release": "3.0",
+  "issues": [
+    {
+      "key": "WL-101",
+      "fields": { "summary": "Epic: Shift swaps", "issuetype": { "name": "Epic" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Let staff trade shifts with each other, with manager control." }
+    },
+    {
+      "key": "WL-102",
+      "fields": { "summary": "Epic: Single sign-on", "issuetype": { "name": "Epic" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Enterprise sign-in and user provisioning." }
+    },
+    {
+      "key": "WL-103",
+      "fields": { "summary": "Epic: Reporting and exports", "issuetype": { "name": "Epic" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Overtime and labor reports; schedule exports." }
+    },
+    {
+      "key": "WL-104",
+      "fields": { "summary": "Epic: Calendar integration", "issuetype": { "name": "Epic" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Get shifts into staff members' personal calendars. Scope for 3.0 reduced, see DEC-012." },
+      "remoteLinks": [{ "pageId": "910012", "title": "DEC-012: Move two-way calendar sync to Wardloom 3.1" }]
+    },
+    {
+      "key": "WL-105",
+      "fields": { "summary": "Staff can request a shift swap from the mobile app", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-101" },
+        "description": "From a shift in the mobile app, staff tap 'Request swap', pick a colleague and send the request." }
+    },
+    {
+      "key": "WL-106",
+      "fields": { "summary": "Manager approval queue for shift swap requests", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-101" },
+        "description": "Every swap request goes to the location manager's approval queue and must be approved or declined by a manager. No auto-approval in 3.0, including between staff with the same role (DEC-014)." },
+      "remoteLinks": [{ "pageId": "910014", "title": "DEC-014: Shift swaps require manager approval in 3.0" }]
+    },
+    {
+      "key": "WL-107",
+      "fields": { "summary": "Notify both staff when a swap is approved or declined", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-101" },
+        "description": "When a manager approves or declines a swap, both staff members receive a push notification and an email immediately." }
+    },
+    {
+      "key": "WL-108",
+      "fields": { "summary": "Swap request shows wrong time zone for overnight shifts", "issuetype": { "name": "Bug" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-101" },
+        "description": "Overnight shifts crossing midnight displayed the end time in UTC. Fixed." }
+    },
+    {
+      "key": "WL-110",
+      "fields": { "summary": "SAML 2.0 single sign-on for admins and staff", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-102" },
+        "description": "Organizations can require SAML 2.0 single sign-on for all users. Tested with the three most common identity providers." }
+    },
+    {
+      "key": "WL-111",
+      "fields": { "summary": "SCIM 2.0 user provisioning", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-102" },
+        "description": "Users are created, updated and deactivated automatically from the identity provider via SCIM 2.0." }
+    },
+    {
+      "key": "WL-112",
+      "fields": { "summary": "SSO setup guide in the help center", "issuetype": { "name": "Task" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-102" },
+        "description": "Step-by-step guide for configuring SAML SSO and SCIM provisioning." }
+    },
+    {
+      "key": "WL-113",
+      "fields": { "summary": "SAML login loop when the session expires", "issuetype": { "name": "Bug" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-102" },
+        "description": "Expired sessions redirected back and forth between the identity provider and Wardloom. Fixed." }
+    },
+    {
+      "key": "WL-114",
+      "fields": { "summary": "Export schedules to CSV", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-103" },
+        "description": "An Export button in the schedule toolbar downloads the visible schedule as a CSV file with one click. Limit: 5,000 shifts per export." }
+    },
+    {
+      "key": "WL-115",
+      "fields": { "summary": "Export schedules to PDF", "issuetype": { "name": "Story" }, "status": { "name": "To Do", "statusCategory": "new" }, "resolution": null, "fixVersions": [{ "name": "3.1" }], "parent": { "key": "WL-103" },
+        "description": "Printable PDF of a week's schedule. Moved to 3.1: page layout for large locations not finished." },
+      "changelog": { "histories": [
+        { "created": "2026-10-28T09:12:00.000+0000", "author": { "displayName": "Priya Raman" }, "items": [ { "field": "Fix Version", "fieldId": "fixVersions", "fromString": "3.0", "toString": null }, { "field": "Fix Version", "fieldId": "fixVersions", "fromString": null, "toString": "3.1" } ] }
+      ] }
+    },
+    {
+      "key": "WL-116",
+      "fields": { "summary": "Overtime report per location", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-103" },
+        "description": "New report showing overtime hours per location and per week, with a summary at the top." }
+    },
+    {
+      "key": "WL-117",
+      "fields": { "summary": "Labor cost estimate in the schedule view", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-103" },
+        "description": "Shows the estimated labor cost of the visible schedule, based on each staff member's hourly rate." }
+    },
+    {
+      "key": "WL-118",
+      "fields": { "summary": "Overtime report double counts split shifts", "issuetype": { "name": "Bug" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-103" },
+        "description": "Split shifts on the same day were counted twice in overtime totals. Fixed." }
+    },
+    {
+      "key": "WL-119",
+      "fields": { "summary": "Private calendar feed (ICS subscription link) per staff member", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-104" },
+        "description": "Each staff member gets a private ICS link they can subscribe to in any calendar app. Read-only: the feed shows Wardloom shifts; edits in the calendar app are not sent back." },
+      "remoteLinks": [{ "pageId": "910012", "title": "DEC-012: Move two-way calendar sync to Wardloom 3.1" }]
+    },
+    {
+      "key": "WL-120",
+      "fields": { "summary": "Two-way calendar sync", "issuetype": { "name": "Story" }, "status": { "name": "To Do", "statusCategory": "new" }, "resolution": null, "fixVersions": [{ "name": "3.1" }], "parent": { "key": "WL-104" },
+        "description": "Edits made to a shift in an external calendar are written back to Wardloom. Moved to 3.1 (DEC-012): conflict handling created duplicate shifts in testing." },
+      "changelog": { "histories": [
+        { "created": "2026-10-14T15:40:00.000+0000", "author": { "displayName": "Priya Raman" }, "items": [ { "field": "Fix Version", "fieldId": "fixVersions", "fromString": "3.0", "toString": null }, { "field": "Fix Version", "fieldId": "fixVersions", "fromString": null, "toString": "3.1" } ] }
+      ] },
+      "remoteLinks": [{ "pageId": "910012", "title": "DEC-012: Move two-way calendar sync to Wardloom 3.1" }]
+    },
+    {
+      "key": "WL-121",
+      "fields": { "summary": "Rotate calendar feed tokens", "issuetype": { "name": "Task" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }], "parent": { "key": "WL-104" },
+        "description": "Staff can reset their private calendar link if it was shared by mistake." }
+    },
+    {
+      "key": "WL-122",
+      "fields": { "summary": "Raise staff limit per location from 100 to 250", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Supported maximum is now 250 active staff per location (was 100). The admin UI blocks the 251st. 500 was tested and is not supported in 3.0 (DEC-015)." },
+      "remoteLinks": [{ "pageId": "910015", "title": "DEC-015: Staff limit per location for 3.0" }]
+    },
+    {
+      "key": "WL-123",
+      "fields": { "summary": "Load test large schedules", "issuetype": { "name": "Task" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Web schedule grid with 250 staff: p95 load time 1.8 s in 2.x, 0.9 s in 3.0. At 500 staff, p95 was above 6 s. Mobile performance was not measured." },
+      "remoteLinks": [{ "pageId": "910015", "title": "DEC-015: Staff limit per location for 3.0" }]
+    },
+    {
+      "key": "WL-124",
+      "fields": { "summary": "Offline view of upcoming shifts in the mobile app", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "The mobile app caches the next 14 days of shifts so staff can see them without a connection." }
+    },
+    {
+      "key": "WL-125",
+      "fields": { "summary": "Dark mode", "issuetype": { "name": "Story" }, "status": { "name": "To Do", "statusCategory": "new" }, "resolution": null, "fixVersions": [],
+        "description": "Dark color theme for web and mobile. Removed from 3.0 and returned to the backlog; not planned for a release." },
+      "changelog": { "histories": [
+        { "created": "2026-11-03T11:05:00.000+0000", "author": { "displayName": "Priya Raman" }, "items": [ { "field": "Fix Version", "fieldId": "fixVersions", "fromString": "3.0", "toString": null } ] }
+      ] }
+    },
+    {
+      "key": "WL-126",
+      "fields": { "summary": "Mobile app crashes when opening an empty week", "issuetype": { "name": "Bug" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Opening a week with no shifts crashed the app. Fixed." }
+    },
+    {
+      "key": "WL-127",
+      "fields": { "summary": "Clock-in with geofence check", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Clock-in from the mobile app is only allowed inside the location's geofence (default radius 150 m, configurable)." }
+    },
+    {
+      "key": "WL-128",
+      "fields": { "summary": "Geofence radius setting ignored for some locations", "issuetype": { "name": "Bug" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Locations created before 2.4 always used the default radius. Fixed." }
+    },
+    {
+      "key": "WL-129",
+      "fields": { "summary": "New 'Scheduler' role", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "A role that can build and publish schedules but cannot see pay rates or labor costs." }
+    },
+    {
+      "key": "WL-130",
+      "fields": { "summary": "Audit log for schedule changes", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Every create, edit, delete and publish on a schedule is recorded with user and time. Retention: 90 days." }
+    },
+    {
+      "key": "WL-131",
+      "fields": { "summary": "Refresh notification email templates", "issuetype": { "name": "Task" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "New layout for all notification emails." }
+    },
+    {
+      "key": "WL-132",
+      "fields": { "summary": "Duplicate shifts after copying a week", "issuetype": { "name": "Bug" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Copying a week twice in a row duplicated shifts. Fixed." }
+    },
+    {
+      "key": "WL-133",
+      "fields": { "summary": "Copy last week's schedule in one click", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "A 'Copy last week' button fills the current week with last week's shifts." }
+    },
+    {
+      "key": "WL-134",
+      "fields": { "summary": "Shift templates with breaks", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Save shift templates including paid and unpaid breaks." }
+    },
+    {
+      "key": "WL-135",
+      "fields": { "summary": "Screen reader labels for the schedule grid", "issuetype": { "name": "Task" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Every cell in the schedule grid now has an accessible label." }
+    },
+    {
+      "key": "WL-136",
+      "fields": { "summary": "Labor cost estimate ignores holiday pay rates", "issuetype": { "name": "Bug" }, "status": { "name": "Won't Do", "statusCategory": "done" }, "resolution": { "name": "Won't Do" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Holiday pay multipliers are not applied to the labor cost estimate. Closed as Won't Do for 3.0; estimate is documented as excluding holiday rates." }
+    },
+    {
+      "key": "WL-137",
+      "fields": { "summary": "Spanish and French user interface", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Full Spanish and French translations for web and mobile. Pulled into 3.0 from 3.1 after translations arrived early." },
+      "changelog": { "histories": [
+        { "created": "2026-10-09T08:30:00.000+0000", "author": { "displayName": "Priya Raman" }, "items": [ { "field": "Fix Version", "fieldId": "fixVersions", "fromString": "3.1", "toString": null }, { "field": "Fix Version", "fieldId": "fixVersions", "fromString": null, "toString": "3.0" } ] }
+      ] }
+    },
+    {
+      "key": "WL-138",
+      "fields": { "summary": "Write 3.0 release notes", "issuetype": { "name": "Task" }, "status": { "name": "In Progress", "statusCategory": "indeterminate" }, "resolution": null, "fixVersions": [{ "name": "3.0" }],
+        "description": "Customer-facing release notes for 3.0." }
+    },
+    {
+      "key": "WL-139",
+      "fields": { "summary": "Open shifts board", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Managers post unfilled shifts to a board; qualified staff can claim them, subject to manager approval." }
+    },
+    {
+      "key": "WL-140",
+      "fields": { "summary": "Open shift claimed twice under concurrent requests", "issuetype": { "name": "Bug" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Two staff could claim the same open shift at the same moment. Fixed with a lock." }
+    },
+    {
+      "key": "WL-141",
+      "fields": { "summary": "Manager dashboard in the mobile app", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Managers see today's coverage, late clock-ins and pending swap requests on one screen." }
+    },
+    {
+      "key": "WL-142",
+      "fields": { "summary": "Configurable data retention for former staff", "issuetype": { "name": "Task" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Admins choose how long personal data of deactivated staff is kept (30 to 365 days)." }
+    },
+    {
+      "key": "WL-143",
+      "fields": { "summary": "Schedule publish confirmation for staff", "issuetype": { "name": "Story" }, "status": { "name": "Done", "statusCategory": "done" }, "resolution": { "name": "Done" }, "fixVersions": [{ "name": "3.0" }],
+        "description": "Staff can confirm they have seen a newly published schedule; managers see who has not confirmed." }
+    }
+  ]
+}

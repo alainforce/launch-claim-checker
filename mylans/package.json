@@ -1,0 +1,30 @@
+{
+  "name": "lans",
+  "version": "0.1.0",
+  "description": "Lans launch claim checker (Forge app)",
+  "main": "index.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.0",
+    "@forge/bridge": "^7.3.0",
+    "@forge/events": "^3.0.10",
+    "@forge/kvs": "^2.1.2",
+    "@forge/llm": "^1.0.10",
+    "@forge/react": "^12.5.0",
+    "@forge/resolver": "^2.0.2",
+    "@lans/demo": "*",
+    "@lans/engine": "*",
+    "@lans/forge": "*",
+    "react": "^18.3.1",
+    "@lans/check": "*",
+    "@lans/live": "*"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31"
+  }
+}

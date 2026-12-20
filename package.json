@@ -1,0 +1,19 @@
+{
+  "name": "lans-workspace",
+  "private": true,
+  "description": "Launch Claim Checker: shared engine + Forge app (npm workspaces).",
+  "workspaces": [
+    "packages/*",
+    "mylans"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.2"
+  },
+  "license": "MIT"
+}

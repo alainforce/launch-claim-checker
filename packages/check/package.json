@@ -1,0 +1,19 @@
+{
+  "name": "@lans/check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orchestration model of a claim check in the panel, pure: storage keys (account id only from the invocation context), run/claim state, reuse rule, daily quota, LLM retry policy, snapshot chunking and the sentence-grouped view. No Forge imports; mylans wires it to KVS, resolvers and async workers.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lans/engine": "*"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./reason": "./src/reason.ts"
+  }
+}

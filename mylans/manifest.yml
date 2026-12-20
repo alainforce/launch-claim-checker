@@ -1,0 +1,210 @@
+modules:
+  # Confluence page "panel": an entry under the page title (next to the byline).
+  # Clicking it opens our UI Kit app in a modal. 'large' is the widest named size the CLI schema
+  # accepts for byline items (it rejects 'xlarge' although the docs list it; custom sizes are Preview).
+  confluence:contentBylineItem:
+    - key: lans-claim-checker
+      resource: panel           # -> resources[].key below (the frontend)
+      render: native            # native = UI Kit
+      resolver:
+        function: panel-resolver  # -> function[].key below (the backend)
+      title: Check launch claims
+      tooltip: Check this draft's claims against what shipped in Jira
+      viewportContainer: modal
+      viewportSize: large
+
+  # Claim-check worker: async events run the LLM steps (extract, judge, second check).
+  # asUser() is unavailable here, so it never calls Jira/Confluence: the start resolver stored a snapshot.
+  consumer:
+    - key: lans-check-consumer
+      queue: lansCheck          # src/check/queue.ts CHECK_QUEUE
+      function: check-worker
+
+  # Rovo agent (Week 4 step 3). Same engine as the panel: its three actions call mylans/src/check/service.ts
+  # (read as the user, same reuse rule, same daily limit and size limits, same workers), and results show only
+  # final verdicts (a Contradicted only after its second check). The agent's NAME lives only here; the prompt
+  # (rovo-prompts/agent.txt) never mentions it, so renaming the app means changing this one line.
+  rovo:agent:
+    - key: lans-claim-agent
+      name: Claim checker
+      description: >
+        Checks the factual claims in a Confluence draft (launch post, release note, one-pager) against what
+        engineering shipped in a Jira release, with word-for-word quotes from the evidence.
+      prompt: resource:agent-prompts;agent.txt
+      conversationStarters:
+        - Check this page against its Jira release
+        - Show the results of my last check on this page
+        - Which releases can I check this page against?
+      actions:
+        - start-claim-check
+        - get-claim-check-results
+        - list-releases
+
+  # Rovo actions (plain Forge functions: (payload, context); the user is context.principal.accountId).
+  # Reusable: step 4 exposes the same three as MCP tools. Action limit: 55 s per call.
+  action:
+    - key: start-claim-check
+      name: Start claim check
+      function: rovo-start-check
+      actionVerb: TRIGGER
+      description: >
+        Starts checking every factual claim on a Confluence page against one Jira release (its issues and linked
+        pages). Needs the project key and release name. An earlier check of the same page version is reused
+        free. Then call get-claim-check-results.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: true
+          description: The key of the Jira project the page is about, for example WL. list-releases lists them.
+        release:
+          title: Release
+          type: string
+          required: true
+          description: The exact name of the Jira release (fixVersion) the page is about, for example 3.0.
+        page:
+          title: Page link
+          type: string
+          required: false
+          description: Only when the user is not viewing the page. The full link of the Confluence page, or its numeric id.
+        recheck:
+          title: Re-check
+          type: boolean
+          required: false
+          description: True only if the user explicitly asks to run the check again although a result exists. Uses one of today's checks.
+    - key: get-claim-check-results
+      name: Get claim check results
+      function: rovo-check-results
+      actionVerb: GET
+      description: >
+        Returns the user's latest claim check of a Confluence page: sentences with mistakes (reason,
+        word-for-word evidence quotes, links), unverified claims and counts. Waits up to 20 s if the check is
+        still running, then reports progress.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Only if the user names the project of the check they want, for example WL.
+        release:
+          title: Release
+          type: string
+          required: false
+          description: Only if the user names the release of the check they want, for example 3.0.
+        page:
+          title: Page link
+          type: string
+          required: false
+          description: Only when the user is not viewing the page. The full link of the Confluence page, or its numeric id.
+    - key: list-releases
+      name: List Jira projects and releases
+      function: rovo-list-releases
+      actionVerb: GET
+      description: >
+        Lists the Jira projects the user can see or, with a project key, that project's releases (fixVersions),
+        planned first. Use it to find the project key and release name before starting a check.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: The project whose releases to list, for example WL. Leave empty to list the projects.
+
+  # MCP server (Week 4 step 4, Preview): the SAME three actions as tools, for custom agents in Rovo Studio
+  # and, once a site admin turns them on (admin.atlassian.com > Apps > Sites > site > Connected apps > this
+  # app > Tools), for external MCP clients at https://mcp.atlassian.com/forge/8dd1fd07-e679-43ab-bd5f-1081b158a34d
+  # (OAuth 2.1; each call runs as the signed-in user). One rovo:mcp module per app; name at most 30 characters.
+  rovo:mcp:
+    - key: lans-claim-mcp
+      name: Launch claim checks
+      tools:
+        - start-claim-check
+        - get-claim-check-results
+        - list-releases
+
+  # Enables Forge LLMs (Atlassian-hosted Claude). One per app. Adding it = major version
+  # upgrade, so existing installs must be upgraded/approved (forge install --upgrade).
+  llm:
+    - key: lans-llm
+      model:
+        - claude
+
+  # "Load demo data" page. useAsGetStarted: Confluence links to it from the dialog shown right after
+  # install and from Manage apps (it then has no entry in the settings menu).
+  confluence:globalSettings:
+    - key: lans-demo-loader
+      resource: demo
+      render: native
+      resolver:
+        function: demo-resolver
+      title: Lans - load demo data
+      useAsGetStarted: true
+
+  # Privacy policy: delete checks after 30 days (daily), report stored account ids to Atlassian and
+  # delete the checks of closed accounts (weekly). Both only touch app storage. src/check/maintenance.ts
+  scheduledTrigger:
+    - key: lans-retention
+      function: retention-job
+      interval: day
+    - key: lans-privacy-report
+      function: privacy-report-job
+      interval: week
+
+  function:
+    - key: retention-job
+      handler: check/maintenance.retentionJob
+      timeoutSeconds: 300
+    - key: privacy-report-job
+      handler: check/maintenance.privacyReportJob
+      timeoutSeconds: 300
+    - key: check-worker
+      handler: check/worker.handler     # src/check/worker.ts -> export handler
+      timeoutSeconds: 600               # default 55 s; the token-limit retries alone can wait 165 s
+    - key: rovo-start-check
+      handler: rovo/actions.startClaimCheck        # src/rovo/actions.ts
+    - key: rovo-check-results
+      handler: rovo/actions.getClaimCheckResults
+    - key: rovo-list-releases
+      handler: rovo/actions.listJiraReleases
+    - key: panel-resolver
+      handler: resolvers/index.handler  # src/resolvers/index.ts -> export handler
+    - key: demo-resolver
+      handler: demo/resolver.handler    # src/demo/resolver.ts -> export handler
+
+resources:
+  - key: panel
+    path: src/frontend/index.tsx
+  - key: demo
+    path: src/frontend/demo.tsx
+  - key: agent-prompts                # the Rovo agent's prompt (rovo-prompts/agent.txt)
+    path: rovo-prompts
+
+permissions:
+  scopes:
+    - read:jira-work   # read Jira projects, releases (fixVersions) and issues = our evidence
+    # --- Demo data loader only (see docs/progress.md: a Marketplace version would split these out) ---
+    - write:jira-work                   # create issues, transitions, remote links
+    - manage:jira-project               # create versions; read/edit WL's own screens (Won't Do)
+    - manage:jira-configuration         # create the WL project; screen scheme ownership checks
+    - read:space:confluence             # find the SHIFT space
+    - write:confluence-space            # create the SHIFT space (v1 API: works without RBAC)
+    - read:page:confluence              # find demo pages by title
+    - write:page:confluence             # create demo pages
+    - write:confluence-content          # set the draft's page status ("Rough draft")
+    - read:confluence-content.summary   # read the draft's page status
+    - storage:app                       # checks, load day / release date / mapping (Forge KVS)
+    - report:personal-data              # weekly personal-data report (Atlassian user privacy API)
+
+app:
+  # Confluence is where the app is installed first; Jira is connected afterwards.
+  # Both share one installation (and one storage), governed by Confluence.
+  compatibility:
+    confluence:
+      required: true
+    jira:
+      required: false
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/8dd1fd07-e679-43ab-bd5f-1081b158a34d
